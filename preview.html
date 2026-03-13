@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Export Hunter — 前端界面预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fb; min-height: 100vh; }
+  .app { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+  /* Header */
+  .header { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; border-radius: 12px; padding: 24px 32px; margin-bottom: 24px; }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header p { opacity: 0.85; font-size: 15px; }
+
+  /* Alert */
+  .alert-ok { background: #e8f5e9; color: #2e7d32; padding: 10px 16px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tab { padding: 10px 22px; border-radius: 8px; border: 1px solid #dde; cursor: pointer; font-size: 15px; font-weight: 600; background: #fff; color: #333; }
+  .tab.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+
+  /* Card */
+  .card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #1a1a2e; }
+
+  /* Form */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #333; }
+  input, textarea, select { width: 100%; padding: 10px 14px; border: 1px solid #dde; border-radius: 8px; font-size: 14px; outline: none; }
+  textarea { resize: vertical; }
+
+  /* Row */
+  .row { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .row input { flex: 1; min-width: 220px; }
+
+  /* Buttons */
+  .btn { padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; }
+  .btn-primary { background: #1a73e8; color: #fff; }
+  .btn-success { background: #34a853; color: #fff; }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  .btn-copy { background: #f1f3f4; color: #333; }
+  .btn-danger { background: #ea4335; color: #fff; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f1f3f4; padding: 10px 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  td a { color: #1a73e8; text-decoration: none; }
+  td .sub { font-size: 12px; color: #888; margin-top: 2px; }
+
+  /* Tags */
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .tag-new { background: #e8f0fe; color: #1a73e8; }
+  .tag-contacted { background: #fef9e7; color: #f39c12; }
+  .tag-replied { background: #eafaf1; color: #27ae60; }
+
+  /* Modal */
+  .modal-backdrop { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+  .modal-box { background: #fff; border-radius: 12px; padding: 28px; max-width: 640px; width: 90%; max-height: 80vh; overflow-y: auto; }
+  .modal-box h3 { margin-bottom: 16px; }
+  .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+  /* Nav indicator */
+  .nav-note { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; font-size: 13px; color: #856404; }
+
+  /* Tab content */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🌏 AI Export Hunter</h1>
+    <p>AI 驱动的外贸开发工具 — 自动找买家、生成开发信</p>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert-ok">✅ 找到 10 个潜在买家</div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('search')">🔍 搜索买家</div>
+    <div class="tab" onclick="switchTab('leads')">📋 线索管理 (5)</div>
+  </div>
+
+  <!-- ====== 搜索买家 Tab ====== -->
+  <div id="tab-search" class="tab-content active">
+
+    <!-- 产品信息 -->
+    <div class="card">
+      <div class="card-title">📦 你的产品信息</div>
+      <div class="grid-2">
+        <div>
+          <label>发件人姓名</label>
+          <input type="text" value="Michael Zhang" placeholder="e.g. Michael Zhang">
+        </div>
+        <div>
+          <label>公司名称</label>
+          <input type="text" value="SunPower Manufacturing" placeholder="e.g. SunPower Manufacturing">
+        </div>
+      </div>
+      <label>产品描述（用于生成邮件）</label>
+      <textarea rows="3" placeholder="e.g. High-efficiency monocrystalline solar panels...">High-efficiency monocrystalline solar panels, 400W-600W, CE certified, competitive factory price, MOQ 50 units</textarea>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="card">
+      <div class="card-title">🔍 搜索海外买家</div>
+      <div class="row">
+        <input type="text" value="solar panel importer USA" placeholder="产品关键词，如: solar panel importer USA">
+        <button class="btn btn-primary">🔍 搜索</button>
+        <button class="btn btn-success">🤖 全自动开发</button>
+      </div>
+    </div>
+
+    <!-- 搜索结果 -->
+    <div class="card">
+      <div class="card-title">找到 10 个潜在买家</div>
+      <table>
+        <thead>
+          <tr>
+            <th>公司</th>
+            <th>网站</th>
+            <th>描述</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Global Solar Trading Co.</b></td>
+            <td><a href="#">globalsolartrade.com</a></td>
+            <td style="max-width:280px;color:#555;font-size:13px">Leading US-based importer of solar panels and renewable energy equipment.</td>
+            <td><button class="btn btn-primary btn-sm" onclick="showModal('Global Solar Trading Co.')">✍️ 生成邮件</button></td>
+          </tr>
+          <tr>
+            <td><b>SunTech America LLC</b></td>
+            <td><a href="#">suntechamerica.com</a></td>
+            <td style="max-width:280px;color:#555;font-size:13px">Wholesale distributor of photovoltaic panels for residential and commercial.</td>
+            <td><button class="btn btn-primary btn-sm" onclick="showModal('SunTech America LLC')">✍️ 生成邮件</button></td>
+          </tr>
+          <tr>
+            <td><b>GreenEnergy Imports</b></td>
+            <td><a href="#">greenenergyimports.com</a></td>
+            <td style="max-width:280px;color:#555;font-size:13px">Specializing in importing high-efficiency solar modules from Asia-Pacific.</td>
+            <td><button class="btn btn-primary btn-sm" onclick="showModal('GreenEnergy Imports')">✍️ 生成邮件</button></td>
+          </tr>
+          <tr>
+            <td><b>Pacific Renewable Supply</b></td>
+            <td><a href="#">pacificrenewable.com</a></td>
+            <td style="max-width:280px;color:#555;font-size:13px">Bulk buyer of solar panels, wind turbines, and storage batteries. West coast.</td>
+            <td><button class="btn btn-primary btn-sm" onclick="showModal('Pacific Renewable Supply')">✍️ 生成邮件</button></td>
+          </tr>
+          <tr>
+            <td><b>CleanPower Distributors</b></td>
+            <td><a href="#">cleanpowerdist.com</a></td>
+            <td style="max-width:280px;color:#555;font-size:13px">National distributor for solar and clean energy products across 40+ US states.</td>
+            <td><button class="btn btn-primary btn-sm" onclick="showModal('CleanPower Distributors')">✍️ 生成邮件</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /tab-search -->
+
+  <!-- ====== 线索管理 Tab ====== -->
+  <div id="tab-leads" class="tab-content">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div class="card-title" style="margin:0">📋 客户线索管理</div>
+        <button class="btn btn-primary btn-sm">🔄 刷新</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>公司</th>
+            <th>邮箱</th>
+            <th>邮件主题</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Global Solar Trading Co.</b><div class="sub">Renewable Energy</div></td>
+            <td style="font-size:13px">info@globalsolartrade.com</td>
+            <td style="max-width:200px;font-size:13px">Partnership Opportunity: High-Efficiency Solar Panels from China Factory</td>
+            <td><span class="tag tag-new">new</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-copy btn-sm" onclick="showEmailDetail()">👁 查看</button>
+                <select style="padding:4px 8px;border-radius:6px;border:1px solid #dde;font-size:13px;width:auto">
+                  <option>new</option><option>contacted</option><option>replied</option><option>closed</option>
+                </select>
+                <button class="btn btn-danger btn-sm">🗑</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><b>SunTech America LLC</b><div class="sub">Solar Distribution</div></td>
+            <td style="font-size:13px">purchasing@suntechamerica.com</td>
+            <td style="max-width:200px;font-size:13px">Quality 400W Solar Panels — Factory Direct Price</td>
+            <td><span class="tag tag-contacted">contacted</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-copy btn-sm">👁 查看</button>
+                <select style="padding:4px 8px;border-radius:6px;border:1px solid #dde;font-size:13px;width:auto">
+                  <option>new</option><option selected>contacted</option><option>replied</option><option>closed</option>
+                </select>
+                <button class="btn btn-danger btn-sm">🗑</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><b>GreenEnergy Imports</b><div class="sub">Industrial Equipment</div></td>
+            <td style="font-size:13px">—</td>
+            <td style="max-width:200px;font-size:13px">Introducing Our CE-Certified Solar Panels: Best Price & Quality</td>
+            <td><span class="tag tag-replied">replied</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-copy btn-sm">👁 查看</button>
+                <select style="padding:4px 8px;border-radius:6px;border:1px solid #dde;font-size:13px;width:auto">
+                  <option>new</option><option>contacted</option><option selected>replied</option><option>closed</option>
+                </select>
+                <button class="btn btn-danger btn-sm">🗑</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><b>Pacific Renewable Supply</b><div class="sub">Energy</div></td>
+            <td style="font-size:13px">orders@pacificrenewable.com</td>
+            <td style="max-width:200px;font-size:13px">Bulk Solar Panel Supply: 400W-600W Available</td>
+            <td><span class="tag tag-new">new</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-copy btn-sm">👁 查看</button>
+                <select style="padding:4px 8px;border-radius:6px;border:1px solid #dde;font-size:13px;width:auto">
+                  <option>new</option><option>contacted</option><option>replied</option><option>closed</option>
+                </select>
+                <button class="btn btn-danger btn-sm">🗑</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><b>CleanPower Distributors</b><div class="sub">Clean Energy</div></td>
+            <td style="font-size:13px">supply@cleanpowerdist.com</td>
+            <td style="max-width:200px;font-size:13px">Solar Panel Cooperation: Factory Direct, CE Certified</td>
+            <td><span class="tag tag-contacted">contacted</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-copy btn-sm">👁 查看</button>
+                <select style="padding:4px 8px;border-radius:6px;border:1px solid #dde;font-size:13px;width:auto">
+                  <option>new</option><option selected>contacted</option><option>replied</option><option>closed</option>
+                </select>
+                <button class="btn btn-danger btn-sm">🗑</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /tab-leads -->
+
+</div><!-- /app -->
+
+<!-- ====== 邮件弹窗 ====== -->
+<div id="modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <h3 id="modal-title">📧 Global Solar Trading Co. — 开发信</h3>
+    <p style="font-size:13px;color:#555;margin-bottom:16px">📮 找到邮箱: <b>info@globalsolartrade.com</b></p>
+    <label>主题</label>
+    <input type="text" value="Partnership Opportunity: High-Efficiency Solar Panels from China Factory" readonly style="margin-bottom:12px">
+    <label>正文</label>
+    <textarea rows="12" readonly>Dear Procurement Team,
+
+I hope this message finds you well.
+
+My name is Michael Zhang from SunPower Manufacturing. We are a leading manufacturer of high-efficiency monocrystalline solar panels (400W-600W), CE certified, with competitive factory-direct pricing.
+
+Having reviewed your company's profile at globalsolartrade.com, I believe there could be a strong synergy between our capabilities and your distribution network in the US market.
+
+We offer:
+• High-efficiency panels: 400W to 600W monocrystalline
+• Certifications: CE, TÜV, ISO 9001
+• Competitive FOB pricing with MOQ of only 50 units
+• Fast delivery: 15-20 days after order confirmation
+• Full technical support and after-sales service
+
+I would love to schedule a brief call to discuss how we can support your business growth. Please let me know your availability.
+
+Best regards,
+Michael Zhang
+Sales Manager — SunPower Manufacturing
+Email: michael@sunpowermfg.com | WhatsApp: +86 138 0000 0000</textarea>
+    <div class="modal-footer">
+      <button class="btn btn-copy btn-sm">📋 复制全文</button>
+      <button class="btn btn-success btn-sm">💾 保存线索</button>
+      <button class="btn btn-sm" style="background:#eee" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.tab')[name === 'search' ? 0 : 1].classList.add('active');
+  }
+
+  function showModal(company) {
+    document.getElementById('modal-title').textContent = '📧 ' + company + ' — 开发信';
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function showEmailDetail() {
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

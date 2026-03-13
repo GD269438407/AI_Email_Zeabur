@@ -1,0 +1,10 @@
+{
+  "build_command": "pip install -r backend/requirements.txt",
+  "start_command": "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT",
+  "ignore_paths": [
+    ".git",
+    "__pycache__",
+    "*.pyc",
+    "backend/leads.db"
+  ]
+}
